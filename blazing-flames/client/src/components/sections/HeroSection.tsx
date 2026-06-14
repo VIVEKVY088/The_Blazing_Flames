@@ -11,10 +11,11 @@ export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (heroRef.current) {
-      const ctx = animateHero(`#${heroRef.current.id}`);
-      return () => ctx.kill();
-    }
+    if (!heroRef.current) return;
+    const ctx = animateHero(`#${heroRef.current.id}`);
+    return () => {
+      ctx.kill();
+    };
   }, []);
 
   return (

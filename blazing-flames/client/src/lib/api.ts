@@ -1,6 +1,6 @@
 import { MenuItem, Reservation, Review, ReservationFormData, ReviewFormData, LoginFormData } from '@/types';
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 async function fetchAPI<T>(
   endpoint: string,
